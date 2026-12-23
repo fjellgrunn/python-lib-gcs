@@ -45,3 +45,8 @@ The script starts a pinned, disposable emulator on loopback port 8788,
 runs the tests and stops that container. Reserve the port before starting. No
 cloud credentials are needed. The regular offline tests omit the emulator exercise.
 An emulator cannot establish live IAM, quota or production consistency behavior.
+
+The test script builds a pinned [emulator revision](https://github.com/fsouza/fake-gcs-server/commit/8426c55a045b0c410768237143eb3bfd1ba123c4)
+in a disposable Go container. Version 1.56.1 ignored generation checks on deletes.
+Keep the test that inserts another write immediately before a conditional delete.
+Production code has no dependency on the emulator.

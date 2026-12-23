@@ -110,3 +110,31 @@ def test_emulator_round_trip_race_and_parent_scope():
     corrupt(store, foreign)
     with pytest.raises(Invalid):
         store.get(ENTRY.key)
+
+
+@pytest.mark.skipif(not os.getenv(ENV), reason="use tests/with-emulator.sh")
+@pytest.mark.parametrize("deleting", [False, True])
+def test_guarded_operations_keep_a_concurrent_write(monkeypatch, deleting):
+    store = make("run" + uuid4().hex)
+    rival = Gcs(store.bucket, ROUTE, namespace=store.prefix.split("/")[1])
+    newer = ENTRY.with_fields(revision=12)
+    store.create(ENTRY)
+    original = store._blob
+    calls = 0
+
+    def interleave(key):
+        nonlocal calls
+        calls += 1
+        # _change obtains a fresh live handle after reading the pinned generation.
+        if calls == 2:
+            rival.replace(ENTRY, newer)
+        return original(key)
+
+    monkeypatch.setattr(store, "_blob", interleave)
+    with pytest.raises(Conflict):
+        if deleting:
+            store.remove(ENTRY)
+        else:
+            store.replace(ENTRY, ENTRY.with_fields(revision=8))
+    assert calls == 2
+    assert rival.get(ENTRY.key) == newer
