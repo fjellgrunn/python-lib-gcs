@@ -1,0 +1,53 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "fjell-lib-gcs"
+description = "Fjell Items in Google Cloud Storage with generation-guarded writes."
+version = "0.1.0a1"
+requires-python = ">=3.11"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+dependencies = [
+  "fjell-types @ git+https://github.com/fjellgrunn/python-types@deb16285d7f57ea5e4dc99bd98cae6e60ede4511",
+  "fjell-core @ git+https://github.com/fjellgrunn/python-core@a52f559c3d45a30109ca53cae544a382e5309e34",
+  "fjell-validation @ git+https://github.com/fjellgrunn/python-validation@f35f435b939695f5b3b4d2dd4ee6f919e76302f2",
+  "fjell-http-api @ git+https://github.com/fjellgrunn/python-http-api@0d920b3f0a9ebc4cf7beefa4ae684ddbc1a02167",
+  "google-cloud-storage>=3,<4"
+]
+
+[project.urls]
+Repository = "https://github.com/fjellgrunn/python-lib-gcs"
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-cov>=6", "ruff>=0.11", "mypy>=1.15", "build>=1.2"]
+
+
+[tool.hatch.metadata]
+allow-direct-references = true
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/fjell_lib_gcs"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"AGENTS.md" = "fjell_lib_gcs/guides/AGENTS.md"
+"docs" = "fjell_lib_gcs/guides/docs"
+"fixtures" = "fjell_lib_gcs/guides/fixtures"
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "docs", "fixtures", "tests", "README.md", "AGENTS.md", "LICENSE"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.mypy]
+strict = true
+python_version = "3.11"
+
+[tool.ruff]
+line-length = 96
+
+[tool.ruff.lint]
+select = ["E4","E7","E9","F","I","UP","B","SIM"]
