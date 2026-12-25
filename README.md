@@ -1,4 +1,10 @@
+[![Fjell Cloud Storage · Python. Object names and typed keys.](https://raw.githubusercontent.com/fjellgrunn/.github/852d51c72c2be6148576036a765d66b113c54f45/art/python-lib-gcs.jpg)](https://getfjell.com/lib-gcs.html?language=python)
+
+[Field guide](https://getfjell.com/lib-gcs.html?language=python) · [Diagram](https://getfjell.com/diagrams.html?language=python#flow-lib-gcs) · [Connections](https://getfjell.com/architecture.html?language=python#part-lib-gcs) · [Playbook](https://github.com/fjellgrunn/python-lib-gcs/blob/72984c151f6ba032e56a2f632e6cec3fd06e0024/docs/playbooks.md) · [For agents](https://getfjell.com/agents.html)
+
 # Fjell lib-gcs for Python
+
+> Map a full key to an object name. Check that a second create preserves the first object and that each parent has its own path.
 
 **Source preview · Python 3.11+ · Apache-2.0**
 
