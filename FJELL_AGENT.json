@@ -1,0 +1,62 @@
+{
+  "format": "fjell.agent/1",
+  "id": "python-lib-gcs",
+  "title": "Cloud Storage",
+  "role": "lib-gcs",
+  "language": "python",
+  "distribution": {
+    "name": "fjell-lib-gcs",
+    "channel": "preview",
+    "version": "0.1.0a1",
+    "entry": "fjell_lib_gcs/guides/AGENTS.md"
+  },
+  "decision": {
+    "when": "Object stores address bytes by name. Track both the mapping from Item keys to object names and the generation observed by a writer.",
+    "skip": "A filesystem-only application gains no object-generation guarantees by adding a cloud client.",
+    "boundary": "A name prefix is no permission grant. Any change to separators, escaping or sharding needs a legacy-read plan and a separate access review."
+  },
+  "integration": {
+    "surface": [
+      "Gcs"
+    ],
+    "approach": "Supply a bucket, typed route and namespace. Verify the generation observed before replacement and deletion. Cover a wrong embedded key and missing generation in the fake client before testing cloud behavior.",
+    "discovery": "In a wheel use the package's guides directory. In a source checkout start at the repository root. Verify the distribution with importlib.metadata before importing application code."
+  },
+  "exercise": {
+    "task": "Use a fake client or isolated bucket. Map the same local number under two owners, record the computed object names and read both complete bodies.",
+    "accept": "Each owner resolves to its own object, and a round trip recovers the exact key, including zero.",
+    "reject": "Attempt to create the existing name again with a different body. Require an explicit conflict and read the original bytes back before deciding it was a retry.",
+    "report": "Show two synthetic names, the write precondition and final content checks. Omit signed URLs."
+  },
+  "evidence": {
+    "repository": "https://github.com/fjellgrunn/python-lib-gcs",
+    "revision": "72984c151f6ba032e56a2f632e6cec3fd06e0024",
+    "referenceVersion": "0.1.0a1",
+    "path": "tests/test_contract.py",
+    "sha256": "68142018dbba724c54f7fd831eeb0ae70d9ab7cdd1724f594c9d1a2c2c44856b",
+    "url": "https://github.com/fjellgrunn/python-lib-gcs/blob/72984c151f6ba032e56a2f632e6cec3fd06e0024/tests/test_contract.py",
+    "requirements": "Start in a fresh Python 3.11+ virtual environment with Git available. Read skipped-test reasons. A skipped service case gives no backend result. Use the fake transport first. Any object write requires an emulator or a separately approved isolated bucket.",
+    "sourceCommands": [
+      "python -m pip install -e '.[dev]'",
+      "python -m pip check",
+      "python -m pytest -q tests/test_contract.py"
+    ]
+  },
+  "related": [
+    "python-store-codec",
+    "python-lib-fs",
+    "python-bridge"
+  ],
+  "reading": {
+    "integration": "agent/use.md",
+    "test": "agent/verify.md",
+    "workflow": "agent/SKILL.md",
+    "api": "agent/api.md"
+  },
+  "permissions": {
+    "instructions": "advisory",
+    "externalWrites": false,
+    "productionData": false,
+    "exampleData": "synthetic"
+  }
+}
