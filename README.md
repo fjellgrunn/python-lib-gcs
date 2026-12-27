@@ -1,14 +1,26 @@
-[![Fjell Cloud Storage · Python. Object names and typed keys.](https://raw.githubusercontent.com/fjellgrunn/.github/852d51c72c2be6148576036a765d66b113c54f45/art/python-lib-gcs.jpg)](https://getfjell.com/lib-gcs.html?language=python)
+# fjell-lib-gcs · Python
 
-[Field guide](https://getfjell.com/lib-gcs.html?language=python) · [Diagram](https://getfjell.com/diagrams.html?language=python#flow-lib-gcs) · [Connections](https://getfjell.com/architecture.html?language=python#part-lib-gcs) · [Playbook](https://github.com/fjellgrunn/python-lib-gcs/blob/72984c151f6ba032e56a2f632e6cec3fd06e0024/docs/playbooks.md) · [For agents](https://getfjell.com/agents.html)
+Read and write Items in Google Cloud Storage through the Python SDK. Use the object generation to guard replacement and removal.
 
-# Fjell lib-gcs for Python
+[Source preview 0.1.0a1](https://github.com/fjellgrunn/python-lib-gcs/tree/72984c151f6ba032e56a2f632e6cec3fd06e0024) · [Tests](tests) · [Integration checks](docs/playbooks.md)
 
-> Map a full key to an object name. Check that a second create preserves the first object and that each parent has its own path.
+## Replace an object conditionally
 
-**Source preview · Python 3.11+ · Apache-2.0**
+Read the object and its generation. Retain that generation as a precondition for the replacement. If a second writer has already changed the object, read the new generation before attempting another write.
 
-Fjell Items in Google Cloud Storage with generation-guarded writes.
+**Public API** · `Gcs`
+
+## Install in an application
+
+Use Python 3.11 or later with Git. Run this in a virtual environment.
+
+```sh
+python -m pip install 'fjell-lib-gcs @ git+https://github.com/fjellgrunn/python-lib-gcs@72984c151f6ba032e56a2f632e6cec3fd06e0024'
+```
+
+[API reference](https://getfjell.com/lib-gcs.html?language=python) · [Diagram](https://getfjell.com/diagrams.html?language=python#flow-lib-gcs) · [Dependencies](https://getfjell.com/architecture.html?language=python#part-lib-gcs)
+
+## Implementation details
 
 An object name combines a dedicated prefix, a validated root-first route and
 a .json suffix. Create requires generation zero. Replacement and deletion compare
@@ -32,12 +44,11 @@ and least-privilege permissions. The adapter never discovers buckets or lists ob
 ## Component boundary
 
 - Python distribution `fjell-lib-gcs` exposes `fjell_lib_gcs`. See the [implementation](src/fjell_lib_gcs/__init__.py) and [contract tests](tests).
-- Related Fjell dependencies in this language — [types](https://github.com/fjellgrunn/python-types) · [core](https://github.com/fjellgrunn/python-core) · [validation](https://github.com/fjellgrunn/python-validation) · [http-api](https://github.com/fjellgrunn/python-http-api)
+- Related libraries · [types](https://github.com/fjellgrunn/python-types) · [core](https://github.com/fjellgrunn/python-core) · [validation](https://github.com/fjellgrunn/python-validation) · [http-api](https://github.com/fjellgrunn/python-http-api)
 - The [component guide](https://getfjell.com/lib-gcs.html) compares roles across languages. The [Python integration repository](https://github.com/fjellgrunn/python) assembles the components.
 - Use the checkout with Git available. Source dependencies, when present, use reviewed Git revisions. This preview has no package-registry release.
 
 [Agent instructions](AGENTS.md) · [Playbooks](docs/playbooks.md) · [Implementation status](https://getfjell.com/languages.html#row-lib-gcs)
-
 
 ## Test with an isolated emulator
 
